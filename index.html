@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outil de Reconstitution d'Image</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.js"></script>
+</head>
+<body>
+    <div id="container">
+        <div id="controls">
+            <h1>Outil de Reconstitution d'Image</h1>
+            
+            <div class="control-group">
+                <h3>Images</h3>
+                <div>
+                    <label for="sourceImage">Image Source:</label>
+                    <input type="file" id="sourceImage" accept="image/*">
+                </div>
+                <div>
+                    <label for="destImage">Image Destination:</label>
+                    <input type="file" id="destImage" accept="image/*">
+                </div>
+                <div>
+                    <label for="paintImage">Image pour Peindre:</label>
+                    <input type="file" id="paintImage" accept="image/*">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>Paramètres</h3>
+                <div>
+                    <label for="tileCount">Nombre de tiles: <span id="tileCountValue">10</span></label>
+                    <input type="range" id="tileCount" min="5" max="100" value="10">
+                </div>
+                <div>
+                    <label for="tileSeparation">Séparation entre tiles: <span id="tileSeparationValue">1</span></label>
+                    <input type="range" id="tileSeparation" min="0" max="5" value="1">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>Outils</h3>
+                <div class="tool-buttons">
+                    <button id="brushTool" class="tool-btn active">Pinceau</button>
+                    <button id="eraseTool" class="tool-btn">Gomme</button>
+                </div>
+                <div>
+                    <label for="brushSizeSlider">Largeur: <span id="brushSize">5</span></label>
+                    <input type="range" id="brushSizeSlider" min="1" max="50" value="5">
+                </div>
+                <p class="info-text">Cliquez et glissez pour peindre</p>
+            </div>
+
+            <div class="control-group">
+                <button id="generateBtn">Générer la Reconstitution</button>
+                <button id="exportBtn">Exporter en Haute Qualité</button>
+            </div>
+        </div>
+        
+        <div id="canvas-container"></div>
+    </div>
+
+    <script src="sketch.js"></script>
+</body>
+</html>
+
